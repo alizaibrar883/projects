@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aliza Ibrar | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --blue: #63b3ed;
+      --teal: #4fd1c7;
+      --bg: #060b18;
+      --bg2: #0d1829;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(99,179,237,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: rgba(6,11,24,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      animation: slideDown 0.6s ease both;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-60px); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+    .logo { font-family: 'Space Mono', monospace; font-size: 14px; color: var(--blue); letter-spacing: 3px; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 13px; color: var(--muted); letter-spacing: 1px;
+      text-decoration: none; position: relative; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--blue);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero {
+      padding: 8rem 4rem 5rem;
+      max-width: 960px; margin: 0 auto;
+      opacity: 0; transform: translateY(40px);
+      animation: fadeUp 0.8s 0.3s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tag {
+      font-family: 'Space Mono', monospace; font-size: 12px;
+      color: var(--blue); letter-spacing: 4px; margin-bottom: 1.2rem;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800;
+      line-height: 1.05; margin-bottom: 0.5rem; color: #f1f5f9;
+    }
+    h1 span { color: var(--blue); }
+    .hero-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px; color: var(--teal);
+      letter-spacing: 3px; margin-bottom: 1.5rem;
+    }
+    .subtitle {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 500px; line-height: 1.8; margin-bottom: 2.5rem;
+    }
+    .btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 0.8rem 2.2rem; background: var(--blue); color: #060b18;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; letter-spacing: 1px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,179,237,0.35); }
+    .btn-outline {
+      padding: 0.8rem 2.2rem; background: transparent; color: var(--blue);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--blue); cursor: pointer; letter-spacing: 1px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-outline:hover { background: rgba(99,179,237,0.1); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 5rem 4rem; max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: var(--blue); letter-spacing: 4px; margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+      color: #f1f5f9; margin-bottom: 2.5rem; line-height: 1.2;
+    }
+    .section-title span { color: var(--blue); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .about-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 1.4rem; border-left: 3px solid var(--blue);
+      opacity: 0; transform: translateX(-30px);
+      transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.3s, box-shadow 0.3s;
+    }
+    .about-card:hover {
+      border-left-color: var(--teal);
+      transform: translateX(4px) !important;
+      box-shadow: 0 4px 20px rgba(99,179,237,0.08);
+    }
+    .about-card.visible { opacity: 1; transform: translateX(0); }
+    .about-card h3 { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--blue); letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .about-card p { font-size: 15px; color: var(--text); line-height: 1.6; }
+    .about-bio {
+      grid-column: 1 / -1; background: var(--bg2);
+      border: 1px solid var(--border); border-left: 3px solid var(--teal);
+      padding: 1.8rem;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s 0.3s ease, transform 0.6s 0.3s ease;
+    }
+    .about-bio.visible { opacity: 1; transform: translateY(0); }
+    .about-bio p { font-size: 15px; color: var(--muted); line-height: 1.9; }
+    .about-bio p + p { margin-top: 0.8rem; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 1.6rem; cursor: pointer;
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.5s ease, transform 0.5s ease,
+                  border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      transition: left 0.5s ease;
+    }
+    .project-card:hover::before { left: 100%; }
+    .project-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 32px rgba(99,179,237,0.12);
+      background: #111d30;
+      transform: translateY(-5px) !important;
+    }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+    .proj-icon {
+      width: 40px; height: 40px;
+      background: rgba(99,179,237,0.08); border: 1px solid rgba(99,179,237,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; font-size: 18px; transition: background 0.3s;
+    }
+    .project-card:hover .proj-icon { background: rgba(99,179,237,0.18); }
+    .project-card h3 { font-size: 15px; font-weight: 600; color: #f1f5f9; margin-bottom: 0.5rem; }
+    .project-card p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+    .proj-tag {
+      font-family: 'Space Mono', monospace; font-size: 10px;
+      color: var(--blue); background: rgba(99,179,237,0.08);
+      border: 1px solid rgba(99,179,237,0.2); padding: 3px 9px;
+    }
+    .gh-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: var(--blue); letter-spacing: 1px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, gap 0.2s;
+    }
+    .project-card:hover .gh-link { border-color: var(--blue); gap: 10px; }
+    .click-hint {
+      position: absolute; bottom: 1rem; right: 1rem;
+      font-size: 10px; font-family: 'Space Mono', monospace;
+      color: rgba(99,179,237,0.4); letter-spacing: 1px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .project-card:hover .click-hint { opacity: 1; }
+
+    /* SKILLS */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .skill-pill {
+      font-family: 'Space Mono', monospace; font-size: 12px;
+      padding: 0.55rem 1.2rem; border: 1px solid rgba(99,179,237,0.25);
+      color: var(--muted); letter-spacing: 1px; cursor: default;
+      transition: all 0.25s ease; opacity: 0; transform: scale(0.85);
+    }
+    .skill-pill.visible { opacity: 1; transform: scale(1); }
+    .skill-pill:hover { border-color: var(--blue); color: var(--blue); background: rgba(99,179,237,0.06); transform: scale(1.05); }
+    .skill-pill.hot { border-color: rgba(79,209,199,0.4); color: var(--teal); }
+    .skill-pill.hot:hover { background: rgba(79,209,199,0.06); }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 3rem; text-align: center;
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .contact-box.visible { opacity: 1; transform: translateY(0); }
+    .contact-box h2 { font-size: 2rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.8rem; }
+    .contact-box p { color: var(--muted); font-size: 15px; margin-bottom: 2rem; line-height: 1.7; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      font-family: 'Space Mono', monospace; font-size: 12px;
+      color: var(--blue); border: 1px solid rgba(99,179,237,0.3);
+      padding: 0.7rem 1.6rem; letter-spacing: 1px; text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+    .contact-link:hover {
+      background: rgba(99,179,237,0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(99,179,237,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: #475569; letter-spacing: 2px;
+    }
+
+    /* CURSOR GLOW */
+    .cursor-glow {
+      position: fixed; width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(99,179,237,0.07) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none; z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: left 0.08s, top 0.08s;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero, section { padding: 3rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-bio { grid-column: 1; }
+      h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">AI // PORTFOLIO</div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">// BS COMPUTER SCIENCE · BAHRIA UNIVERSITY</div>
+  <h1>Aliza<br><span>Ibrar.</span></h1>
+  <div class="hero-role">Software Developer &amp; CS Student</div>
+  <p class="subtitle">Passionate about building smart, practical software — from compression algorithms to real-time monitoring systems. Always learning. Always creating.</p>
+  <div class="btns">
+    <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Projects</button>
+    <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 // about me</div>
+  <div class="section-title">Who Am <span>I?</span></div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>full name</h3>
+      <p>Aliza Ibrar</p>
+    </div>
+    <div class="about-card">
+      <h3>university</h3>
+      <p>Bahria University</p>
+    </div>
+    <div class="about-card">
+      <h3>degree</h3>
+      <p>BS Computer Science</p>
+    </div>
+    <div class="about-card">
+      <h3>github</h3>
+      <p>alizaibrar883</p>
+    </div>
+    <div class="about-bio">
+      <p>I am a Computer Science student at Bahria University with a strong passion for software development and problem-solving. I love turning complex problems into clean, working solutions — whether it's implementing a Huffman compression algorithm from scratch or building a real-time machine monitoring system.</p>
+      <p>I am continuously growing my skills through university coursework and personal projects, and I am always excited to take on new challenges that push my boundaries as a developer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">02 // projects</div>
+  <div class="section-title">My <span>Work.</span></div>
+  <div class="projects-grid">
+
+    <div class="project-card" onclick="window.open('https://github.com/alizaibrar883/machine-monitoring-system','_blank')">
+      <div class="proj-icon">⚙</div>
+      <h3>Machine Monitoring System</h3>
+      <p>A system to monitor and track machine status and performance in real time.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">C++</span>
+        <span class="proj-tag">OOP</span>
+        <span class="proj-tag">Systems</span>
+      </div>
+      <div class="gh-link">→ Open on GitHub</div>
+      <span class="click-hint">click to open ↗</span>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/alizaibrar883/hufman-project','_blank')">
+      <div class="proj-icon">🗜</div>
+      <h3>Huffman Project</h3>
+      <p>Extended Huffman compression with additional file handling and encoding features.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">C++</span>
+        <span class="proj-tag">File I/O</span>
+        <span class="proj-tag">Compression</span>
+      </div>
+      <div class="gh-link">→ Open on GitHub</div>
+      <span class="click-hint">click to open ↗</span>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/alizaibrar883/hufmancoding','_blank')">
+      <div class="proj-icon">📦</div>
+      <h3>Huffman Coding</h3>
+      <p>Implementation of Huffman encoding algorithm for data compression using tree structures.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">C++</span>
+        <span class="proj-tag">DSA</span>
+        <span class="proj-tag">Algorithms</span>
+      </div>
+      <div class="gh-link">→ Open on GitHub</div>
+      <span class="click-hint">click to open ↗</span>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/alizaibrar883/oop-lab-','_blank')">
+      <div class="proj-icon">🔬</div>
+      <h3>OOP Lab</h3>
+      <p>Collection of Object-Oriented Programming lab assignments and practice programs.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">C++</span>
+        <span class="proj-tag">OOP</span>
+        <span class="proj-tag">Lab Work</span>
+      </div>
+      <div class="gh-link">→ Open on GitHub</div>
+      <span class="click-hint">click to open ↗</span>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/alizaibrar883/electronic-buzzer','_blank')">
+      <div class="proj-icon">🔊</div>
+      <h3>Electronic Buzzer</h3>
+      <p>Hardware and software project simulating an electronic buzzer circuit system.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Electronics</span>
+        <span class="proj-tag">Embedded</span>
+        <span class="proj-tag">C</span>
+      </div>
+      <div class="gh-link">→ Open on GitHub</div>
+      <span class="click-hint">click to open ↗</span>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/alizaibrar883/projects','_blank')">
+      <div class="proj-icon">📁</div>
+      <h3>Projects</h3>
+      <p>General repository containing various university and personal development projects.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Mixed</span>
+        <span class="proj-tag">Various</span>
+      </div>
+      <div class="gh-link">→ Open on GitHub</div>
+      <span class="click-hint">click to open ↗</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">03 // skills</div>
+  <div class="section-title">What I <span>Know.</span></div>
+  <div class="skills-wrap">
+    <span class="skill-pill hot">C++</span>
+    <span class="skill-pill hot">Data Structures</span>
+    <span class="skill-pill hot">Algorithms</span>
+    <span class="skill-pill">Object Oriented Programming</span>
+    <span class="skill-pill">File Handling</span>
+    <span class="skill-pill">Embedded Systems</span>
+    <span class="skill-pill">Problem Solving</span>
+    <span class="skill-pill">Git &amp; GitHub</span>
+    <span class="skill-pill">Python</span>
+    <span class="skill-pill">HTML &amp; CSS</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">04 // contact</div>
+  <div class="contact-box">
+    <h2>Let's <span style="color:var(--blue)">Connect.</span></h2>
+    <p>Open to collaborations, internships, and new opportunities.<br/>Feel free to reach out anytime — I'd love to hear from you!</p>
+    <div class="contact-links">
+      <a class="contact-link" href="https://github.com/alizaibrar883" target="_blank">
+        ⌥ GitHub
+      </a>
+      <a class="contact-link" href="mailto:alizaibrar83@gmail.com">
+        ✉ alizaibrar83@gmail.com
+      </a>
+      <a class="contact-link" href="tel:+923295732816">
+        ☏ 0329-5732816
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 ALIZA IBRAR &nbsp;//&nbsp; BAHRIA UNIVERSITY &nbsp;//&nbsp; BS COMPUTER SCIENCE</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+
+  // Scroll reveal with stagger
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = el.parentElement.querySelectorAll('.about-card, .project-card, .skill-pill');
+        siblings.forEach((sib, i) => {
+          setTimeout(() => sib.classList.add('visible'), i * 100);
+        });
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.about-card, .about-bio, .project-card, .skill-pill, .contact-box').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
